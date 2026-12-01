@@ -1,336 +1,265 @@
-Game 3D 'Kita Jelang Todalang'
-Buatkan saya game 3D beneran Judul gemnya dikejar todalang kita harus cari konci untuk meng buka pintu keluar ya Sama persis kaya gem opah Ada skin nya juga Sama bisa Mabar dan jadikan File HTML 
-
-Thought Process
-Wih, seru nih! Aku buatkan game horror 3D "Dikejar Todalang" — gaya kayak game Opah/Granny: masuk rumah, cari 3 kunci, buka pintu keluar, sambil dikejar Todalang. Lengkap dengan skin, mabar 2 pemain (satu keyboard, layar belah dua), jumpscare, suara, dan tingkat kesulitan — semua jadi 1 file HTML yang bisa langsung dibuka.
-
-Aman. Sekarang tulis kerangka UI + CSS (menu, HUD, skin, jumpscare):
-
-Sekarang engine dunia 3D-nya (rumah, perabot, lampu, kunci, pintu, monster):
-
-Sekarang bagian gameplay — pemain, mabar, AI Todalang, jumpscare, HUD, dan loop utama:
-
-Perbaiki satu bug kecil di resumeGame dan tambahkan reset mouse saat mulai game:
-
-Sintaks aman dan file ter-compile. Sekarang uji di browser headless untuk menangkap error runtime:
-
-Tidak ada error di console. Sekarang cek tampilan visual menu utama:
-
-Menu utama tampil sempurna dengan latar 3D. Sekarang uji gameplay solo:
-
-Game berjalan — HUD, tangan first-person (skin merah), senter, dan ruangan terlihat. Sekarang uji logika inti: ambil kunci, pintu terkunci, buka pintu, dan menang:
-
-Pintu terkunci → terbuka dengan 3 kunci: berfungsi. Uji jumpscare saat tertangkap Todalang:
-
-Tertangkap → nyawa berkurang (2→1) dan jumpscare muncul-lengkap dalam 1,2 detik. Verifikasi visual jumpscare sebentar, lalu ujuji menang:
-
-Todalang terlihat berdiri di depan pemain (pilar abu-abu) — sistem kebal pasca-respawn bekerja. Sekarang uji menang + layar mabar:
-
-Menang dengan statistik lengkap. Terakhir, uji mode MABAR 2 pemain (layar belah):
-
-Mabar split-screen berjalan — P1 tangan merah, P2 tangan biru, HUD terpisah. Ada satu masalah kecil: label "PEMAIN 2" menimpa teks objektif di tengah. Saya perbaiki posisinya, lalu uji kontrol P2:
-
-Cek hasil edit di file:
-
-Semua posisi sudah benar. Rebuild dan uji kontrol P2 + avatar pemain lain:
-
-HUD sudah rapi. Uji avatar teman terlihat di layar (posisi tepat di depan P1):
-
-P2 tampaknya tidak bergerak. Debug estado tombol:
-
-Ketemu: event sintetis dari alat uji tidak membawa e.code (ini artefak alat uji, keyboard asli selalu mengirim code). Tapi supaya lebih tangguh, saya tambahkan normalisasi tombol (fallback ke e.key):
-
-P2 bergerak (z 8.0→7.85 — di headless rendering sangat lambat ~2fps sehingga jarak per-frame kecil; di PC asli 60fps kecepatan penuh). Cek avatar P2 terlihat dari kamera P1:
-
-Avatar biru P2 + nameplate terlihat sempurna dari kamera P1, dan mata merah Todalang terlihat jauh di kanan layar P2. Cek terakhir: menu skin & cara main:
-
-Menu skin sempurna — 8 skin, tab P1/P2, badge pilihan. Bersihkan dan finalisasi:
-
-Ada 4 kecocokan pola — kemungkinan dari kode library three.js yang tertanam. Verifikasi asalnya:
-
-Semua bersih — kata "undefined" hanya ada di dalam kode library three.js yang tertanam (normal), bukan di teks game. Selesai!
-
-Game-nya jadi! dikejar-todalang.html — tinggal klik, download, lalu buka di Chrome/Edge di laptop/PC. Semua sudah terbenam dalam 1 file, jadi bisa dimainkan tanpa internet.
-
-Isi game:
-
-Horror 3D beneran ala game Opah: rumah 10 ruangan gelap, senter, jumpscare, dan suara (langkah, detak jantung, teriakan)
-Cari 3 kunci (tempatnya acak tiap main) untuk buka pintu bertuliskan KELUAR
-Todalang keliling rumah — dia dengar kalau kamu lari dan ngejar kalau melihatmu. Tertangkap = jumpscare, kehilangan nyawa (2x tertangkap = tamat kalah)
-8 skin (Merah, Biru, Hijau, Emas, Ungu, Bayangan, Permen, Magma) — ganti lewat tombol PILIH SKIN
-Mabar 2 pemain satu keyboard, layar belah dua: P1 = WASD + mouse + E + Shift kiri; P2 = Panah + Enter + Shift kanan
-3 kesulitan: Mudah / Normal / Sulit, plus timer dan statistik waktu
-Catatan: mabarnya dua pemain dalam satu laptop (game 1 file HTML tidak bisa online multiplayer karena butuh server). Mau kubuatkan versi lanjutan — misalnya Todalang bisa buka pintu, level rumah berbeda, atau item tambahan? Bilang saja!
-
-Generated files
-1
-HTML
-dikejar-todalang
-· html
-Main game joystick 
-
-Thought Process
-Saya lanjutkan pembuatan game 3D "Dikejar Todolang" dengan kontrol joystick. Mari saya susun rencana dan mulai membangun.
-
-Ada file game dari sesi sebelumnya. Mari saya periksa apa yang sudah ada.
-
-File game sudah ada dari sesi sebelumnya (dengan three.js tertanam lokal). Mari saya periksa isinya untuk melihat apa yang sudah selesai dan apa yang perlu diperbaiki/dilengkapi.
-
-Game sudah dibangun sebelumnya (versi PC keyboard+mouse). Sekarang saya baca kode game-nya untuk menambahkan kontrol joystick sentuh (mobile/HP) sesuai permintaan.
-
-Saya sudah paham seluruh kode game yang ada. Game "DIKEJAR TODALANG" sudah lengkap (horor 3D rumah, 3 kunci, pintu keluar, AI monster, skin, mabar 2 pemain 1 keyboard) tapi hanya bisa dimainkan pakai keyboard + mouse di PC. Permintaan sekarang: "Main game joystick" — jadi saya tambahkan kontrol joystick layar sentuh (HP/tablet) lengkap: joystick jalan, geser layar untuk kamera, tombol AMBIL/LARI/JEDA, plus dukungan mabar 2 joystick di satu HP.
-
-HTML/CSS joystick selesai. Sekarang sistem input sentuh di g1.js:
-
-Sekarang integrasi ke logika pemain dan alur game di g2.js:
-
-Semua integrasi selesai. Sekarang rebuild file final dan cek sintaks:
-
-Sintaks aman dan file sudah dibangun ulang. Sekarang uji visual dengan browser headless:
-
-Menu tampil sempurna di layar HP tanpa error. Sekarang tes masuk game — joystick harus muncul:
-
-Joystick, tombol AMBIL/LARI, pause, dan HUD semua tampil. Sekarang uji apakah input joystick benar-benar menggerakkan pemain (kirim sentuhan sintetis):
-
-Joystick terbukti bekerja (input y:-1 → pemain bergerak maju). Sekarang uji geser layar untuk kamera + tombol AMBIL mengambil kunci:
-
-Semua fungsi sentuh terverifikasi. Sekarang uji tombol jeda dan mode mabar 2 joystick:
-
-Mode mabar 2 joystick berfungsi sempurna (split screen P1/P2). Tes terakhir: alur menang (buka pintu → kabur) dengan UI sentuh aktif:
-
-Semua tes lulus. Sedikit polesan: tambah tips lanskap di toast mabar HP + perbarui README:
-
-Beres! Game DIKEJAR TODALANG sekarang bisa dimainkan pakai joystick di layar HP. Sudah saya uji langsung di emulasi iPhone: joystick menggerakkan pemain, geser layar memutar kamera, tombol AMBIL berhasil mengambil kunci, jeda & mabar lancar tanpa error.
-
-Yang baru:
-
-Joystick virtual (muncul otomatis di layar sentuh, bisa "melayang" ke mana jarinya menyentuh)
-Geser layar kanan untuk melihat sekeliling
-Tombol AMBIL (menyala kuning saat ada kunci/pintu dekat) dan LARI (sprint)
-Tombol JEDA (II) + LAYAR PENUH di menu
-Mabar 2 pemain di 1 HP: dua joystick sekaligus — kiri = Pemain 1, kanan = Pemain 2 (mode lanskap lebih lega)
-Kontrol PC (WASD + mouse) tetap berfungsi
-File: dikejar-todalang.html — download lalu buka pakai Chrome di HP, main tanpa internet. Panduan lengkap ada di README.md.
-
-Selamat main — jangan sampai ketangkap Todalang!
-
-Generated files
-1
-HTML
-dikejar-todalang
-· html
-Send a Message
-
-
-Chat controls
-HTML
-dikejar-todalang.html
+#tokdalang 
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#05050a">
-<title>DIKEJAR TODALANG — Game Horror 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DIKEJAR TODALANG - Game 3D</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Segoe UI',Arial,sans-serif;color:#e8e2d8;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#game{touch-action:none}
-#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.screen{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;text-align:center;padding:20px}
 .hidden{display:none!important}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:30;background:rgba(3,3,6,.78);text-align:center;padding:20px;overflow-y:auto}
-#screen-title{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.78) 65%,rgba(0,0,0,.94))}
-.title{font-size:min(9vw,72px);font-weight:900;letter-spacing:6px;color:#ff2b1e;text-shadow:0 0 26px rgba(255,40,20,.55),0 4px 0 #3a0000;line-height:1.05}
-.subtitle{color:#c9bfae;font-size:15px;max-width:660px;line-height:1.55}
-.note{color:#8f867a;font-size:13px;max-width:600px;line-height:1.55;margin-top:4px}
-.btn{background:#17131a;border:2px solid #5a2a22;color:#f0e6d8;padding:10px 26px;font-size:16px;border-radius:10px;cursor:pointer;letter-spacing:1px;font-weight:600;transition:all .15s;font-family:inherit}
-.btn:hover{background:#2a1a18;border-color:#ff4a30;transform:translateY(-1px)}
-.btn.big{font-size:20px;padding:14px 42px}
-.btn.diff{padding:8px 18px;font-size:13px}
-.diff.sel{border-color:#ff4a30;background:#331a16;color:#ffd0c0}
-.row2{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.diffrow{display:flex;gap:10px;align-items:center}
-.difflabel{color:#8f867a;font-size:13px;letter-spacing:1px}
-.tabs{display:flex;gap:10px}
-.tab.sel{border-color:#ffd24a;background:#332a16;color:#ffe8b0}
-.skin-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,150px));gap:12px}
-.skin-card{border:2px solid #333;border-radius:10px;padding:10px;cursor:pointer;position:relative;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-weight:600;font-size:14px}
-.skin-card:hover{border-color:#777}
-.skin-card.sel{border-color:#ffd24a;box-shadow:0 0 12px rgba(255,210,74,.35)}
-.skin-card .swatch{height:52px;border-radius:6px;margin-bottom:8px}
-.badge{position:absolute;top:6px;right:6px;font-size:10px;background:rgba(0,0,0,.7);padding:2px 5px;border-radius:4px;margin-left:2px;font-weight:800}
-.help-cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
-.help-cols h3{color:#e8955a;letter-spacing:2px;margin-bottom:8px;font-size:15px}
-table.ctr{border-collapse:collapse;font-size:14px}
-table.ctr td{border:1px solid #444;padding:6px 12px;background:rgba(0,0,0,.4)}
-table.ctr td:first-child{color:#ffd8a0;font-weight:700;white-space:nowrap}
-.tips{max-width:660px;text-align:left;font-size:14px;color:#cfc8bd;line-height:1.65;list-style-position:inside}
-h2{color:#ff6a4a;letter-spacing:3px;font-size:30px}
-h2.green{color:#69e07a;text-shadow:0 0 18px rgba(60,255,110,.4)}
-h2.red{color:#ff4030;text-shadow:0 0 18px rgba(255,40,20,.4)}
-#win-stats,#over-stats{color:#cfc8bd;font-size:15px;line-height:1.6}
+h1{color:#ff2b1e;font-size:42px;letter-spacing:4px;text-shadow:0 0 20px red}
+p{color:#ccc;line-height:1.5;max-width:520px;font-size:14px}
+button{background:#222;border:2px solid #ff4a30;color:#fff;padding:12px 28px;border-radius:10px;font-size:16px;cursor:pointer;font-weight:bold}
+button:hover{background:#ff4a30}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.skin{width:55px;height:55px;border-radius:10px;border:3px solid #555;cursor:pointer}
+.skin.sel{border-color:yellow;transform:scale(1.1)}
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none}
-.hud-half{position:absolute;top:0;height:100%}
-.crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;background:rgba(255,255,255,.85);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px #000}
-.p-name{position:absolute;top:44px;left:14px;font-weight:800;font-size:13px;letter-spacing:1px;text-shadow:0 1px 3px #000}
-.keys-row{position:absolute;top:66px;left:14px;display:flex;gap:6px}
-.kslot{width:18px;height:18px;border-radius:4px;border:2px solid #555;background:#151515;display:inline-block;transition:all .2s}
-.hearts{position:absolute;top:94px;left:14px;display:flex;gap:5px}
-.hearts i{width:14px;height:14px;background:#e33;border-radius:50%;box-shadow:0 0 6px rgba(255,0,0,.6)}
-.hearts i.off{background:#3a1414;box-shadow:none}
-.stam{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:34%;height:7px;background:rgba(0,0,0,.55);border:1px solid #444;border-radius:4px;overflow:hidden}
-.stam-fill{height:100%;width:100%;background:#5b8fd0;transition:background .2s}
-.prompt{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);padding:5px 12px;border-radius:6px;font-size:14px;border:1px solid #553;white-space:nowrap;color:#ffe9b0}
-.deadmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,0,0,.72);color:#ff5040;font-size:30px;font-weight:800;letter-spacing:3px}
-#divider{position:fixed;top:0;bottom:0;left:50%;width:3px;background:#000;z-index:21;box-shadow:0 0 8px #000}
-#objective{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:15px;background:rgba(0,0,0,.55);padding:5px 14px;border-radius:8px;border:1px solid #433;white-space:nowrap;color:#ffdca0}
-#timer{position:absolute;top:10px;right:14px;font-size:14px;color:#bbb;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:8px}
-#toast{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);background:rgba(10,10,12,.92);border:1px solid #6a5a3a;padding:8px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;z-index:40;pointer-events:none;max-width:84vw;text-align:center;color:#ffe9c0}
-#toast.show{opacity:1}
-#vignette{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(120,10,5,.6) 100%);opacity:0}
-#jumpscare{position:fixed;inset:0;z-index:60;background:#000}
-#js-canvas{width:100%;height:100%;display:block}
-/* ---------- UI SENTUH (JOYSTICK) ---------- */
-#touch-ui{position:fixed;inset:0;z-index:22;pointer-events:none}
-#touch-ui.hidden{display:none}
-.joy{position:fixed;left:22px;bottom:26px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.30);pointer-events:none;touch-action:none}
-.joy2{left:auto;right:22px}
-.joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.34);border:2px solid rgba(255,255,255,.55);box-shadow:0 0 8px rgba(0,0,0,.4)}
-.tbtn{position:fixed;width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.42);background:rgba(18,14,20,.58);color:#f2e8d8;font-weight:800;font-size:13px;letter-spacing:1px;z-index:23;pointer-events:auto;touch-action:none;font-family:inherit;padding:0}
-.tbtn:active{background:rgba(255,74,48,.45);border-color:#ff4a30}
-.tbtn.ready{border-color:#ffd24a;box-shadow:0 0 16px rgba(255,210,74,.6);background:rgba(70,55,15,.6)}
-.tb-sprint{width:84px;height:84px;font-size:15px}
-.tb-pause{width:42px;height:42px;top:10px;left:10px;font-size:16px;border-radius:10px;letter-spacing:2px}
-#tb-act{right:30px;bottom:120px}
-#tb-sprint{right:22px;bottom:26px}
-#tb-act2{right:26px;bottom:126px;left:auto}
-#tb-sprint2{right:118px;bottom:126px;left:auto}
-body.touchmode .stam{bottom:16%}
-body.touchmode .prompt{bottom:20%}
-body.touchmode .deadmsg{font-size:22px}
+#top{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:8px;font-size:14px}
+#prompt{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);background:#ffd24a;color:#000;padding:8px 14px;border-radius:8px;font-weight:bold;display:none}
+#joy{position:fixed;left:20px;bottom:20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #fff;z-index:30;display:none}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.6)}
+#joy2{position:fixed;right:20px;bottom:20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #00c8ff;z-index:30;display:none}
+#knob2{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(0,200,255,.7)}
+.tbtn{position:fixed;z-index:30;width:75px;height:75px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-weight:bold;display:none}
+#btnAct{right:25px;bottom:145px}
+#btnRun{right:110px;bottom:25px}
+#btnAct2{left:25px;bottom:145px}
+#btnRun2{left:110px;bottom:25px}
+#jumpscare{position:fixed;inset:0;background:#300;z-index:99;display:none;align-items:center;justify-content:center;font-size:60px;text-align:center}
+#msg{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);padding:14px 20px;border-radius:10px;z-index:40;display:none;text-align:center}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
-<div id="vignette"></div>
-<div id="hud" class="hidden"></div>
-<div id="divider" class="hidden"></div>
-<div id="toast"></div>
+<div id="hud"><div id="top">Kunci: <span id="kCount">0/3</span> | Nyawa: <span id="hp">❤️❤️</span> | <span id="timer">00:00</span></div><div id="prompt">TEKAN E / AMBIL</div></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="joy2"><div id="knob2"></div></div>
+<button class="tbtn" id="btnAct">AMBIL</button>
+<button class="tbtn" id="btnRun">LARI</button>
+<button class="tbtn" id="btnAct2">AMBIL 2</button>
+<button class="tbtn" id="btnRun2">LARI 2</button>
+<div id="jumpscare">😱<br>TODALANG<br>MENANGKAPMU!</div>
+<div id="msg"></div>
 
-<div id="screen-title" class="screen">
-  <div class="title">DIKEJAR TODALANG</div>
-  <div class="subtitle">Game horror 3D. Masuk rumah, cari <b>3 kunci</b>, buka <b>pintu keluar</b>... tapi hati-hati: <b>Todalang</b> lagi keliling rumah dan dia dengar langkah kakimu!</div>
-  <div class="diffrow">
-    <span class="difflabel">KESULITAN:</span>
-    <button class="btn diff" data-d="mudah">MUDAH</button>
-    <button class="btn diff sel" data-d="normal">NORMAL</button>
-    <button class="btn diff" data-d="sulit">SULIT</button>
-  </div>
-  <button class="btn big" id="btn-solo">MAIN SOLO</button>
-  <button class="btn big" id="btn-duo">MAIN BARENG (MABAR 2 PEMAIN)</button>
-  <div class="row2">
-    <button class="btn" id="btn-skin">PILIH SKIN</button>
-    <button class="btn" id="btn-help">CARA MAIN</button>
-    <button class="btn" id="btn-full">LAYAR PENUH</button>
-  </div>
-  <div class="note">Di <b>HP/tablet</b>: joystick otomatis muncul di layar (kiri = jalan, geser kanan = lihat). Di <b>PC</b>: keyboard + mouse. Tekan <b>M</b> untuk suara, <b>Esc</b> untuk jeda. Semua dalam 1 file HTML - bisa dimainkan tanpa internet.</div>
+<div id="menu" class="screen">
+<h1>DIKEJAR TODALANG</h1>
+<p>Cari <b>3 kunci</b> di dalam rumah, buka pintu KELUAR. Hati-hati, Todalang mengejarmu! Jangan lari kalau dia dekat, dia dengar langkahmu.</p>
+<p><b>Pilih Skin:</b></p>
+<div class="row" id="skins"></div>
+<p><b>Kesulitan:</b> <span id="diffTxt">NORMAL</span></p>
+<div class="row">
+<button onclick="setDiff('mudah')">MUDAH</button>
+<button onclick="setDiff('normal')">NORMAL</button>
+<button onclick="setDiff('sulit')">SULIT</button>
+</div>
+<div class="row">
+<button onclick="startGame(1)">▶ MAIN SOLO</button>
+<button onclick="startGame(2)">👥 MABAR 2 PEMAIN</button>
+</div>
+<p style="font-size:12px">PC: WASD + Mouse + E + Shift | P2: Panah + Enter + Shift Kanan<br>HP: Joystick kiri + geser layar + tombol AMBIL / LARI</p>
 </div>
 
-<div id="screen-skin" class="screen hidden">
-  <h2>PILIH SKIN</h2>
-  <div class="tabs">
-    <button class="btn tab sel" id="tab-p1">PEMAIN 1</button>
-    <button class="btn tab" id="tab-p2">PEMAIN 2</button>
-  </div>
-  <div class="skin-grid" id="skin-grid"></div>
-  <div class="note">Skin mengubah warna tangan first-person, badan yang terlihat temanmu saat mabar, dan nama di atas kepala.</div>
-  <button class="btn" id="btn-skin-back">KEMBALI</button>
+<div id="endScreen" class="screen hidden">
+<h1 id="endTitle">MENANG!</h1>
+<p id="endText"></p>
+<button onclick="location.reload()">MAIN LAGI</button>
 </div>
 
-<div id="screen-help" class="screen hidden">
-  <h2>CARA MAIN</h2>
-  <div class="help-cols">
-    <div>
-      <h3>SOLO (1 PEMAIN)</h3>
-      <table class="ctr">
-        <tr><td>W A S D</td><td>Jalan / geser</td></tr>
-        <tr><td>Mouse</td><td>Lihat sekeliling</td></tr>
-        <tr><td>E</td><td>Ambil kunci / buka pintu</td></tr>
-        <tr><td>Shift kiri</td><td>Lari (menguras tenaga)</td></tr>
-        <tr><td>M</td><td>Suara nyala / mati</td></tr>
-        <tr><td>Esc</td><td>Jeda</td></tr>
-      </table>
-    </div>
-    <div>
-      <h3>DI HP / TABLET (JOYSTICK)</h3>
-      <table class="ctr">
-        <tr><td>Joystick kiri</td><td>Jalan ke arah dorongan</td></tr>
-        <tr><td>Geser kanan layar</td><td>Lihat sekeliling</td></tr>
-        <tr><td>AMBIL</td><td>Ambil kunci / buka pintu</td></tr>
-        <tr><td>LARI</td><td>Sprint (jaga tenaga)</td></tr>
-        <tr><td>II (kiri atas)</td><td>Jeda</td></tr>
-      </table>
-    </div>
-    <div>
-      <h3>MABAR DI HP (2 JOYSTICK, 1 LAYAR)</h3>
-      <table class="ctr">
-        <tr><td>Joystick kiri bawah</td><td>Pemain 1 jalan</td></tr>
-        <tr><td>Joystick kanan bawah</td><td>Pemain 2 jalan</td></tr>
-        <tr><td>Geser layar kiri/kanan</td><td>P1 / P2 melihat</td></tr>
-        <tr><td>AMBIL + LARI</td><td>Ada di atas tiap joystick</td></tr>
-      </table>
-    </div>
-    <div>
-      <h3>MABAR (2 PEMAIN, 1 KEYBOARD)</h3>
-      <table class="ctr">
-        <tr><td>P1: W A S D + Mouse</td><td>Jalan dan lihat</td></tr>
-        <tr><td>P1: E</td><td>Ambil kunci / buka pintu</td></tr>
-        <tr><td>P1: Shift kiri</td><td>Lari</td></tr>
-        <tr><td>P2: Panah Atas/Bawah</td><td>Jalan (mundur)</td></tr>
-        <tr><td>P2: Panah Kiri/Kanan</td><td>Belok</td></tr>
-        <tr><td>P2: Enter</td><td>Ambil kunci / buka pintu</td></tr>
-        <tr><td>P2: Shift kanan</td><td>Lari</td></tr>
-      </table>
-    </div>
-  </div>
-  <ul class="tips">
-    <li>Kumpulkan 3 kunci (tempatnya acak tiap permainan), lalu buka pintu bertuliskan KELUAR.</li>
-    <li>Todalang mendengar langkah kakimu. Jangan lari kalau dia dekat!</li>
-    <li>Kalau tertangkap, kamu kembali ke titik awal. Kunci yang sudah diambil tetap aman.</li>
-    <li>Setiap pemain punya 2 nyawa. Kalau semua habis, Todalang menang.</li>
-    <li>Setelah pintu terbuka, Todalang makin marah dan cepat. Lari secepat mungkin!</li>
-    <li>Di layar sentuh, tombol <b>AMBIL</b> menyala kuning kalau ada kunci atau pintu di dekatmu.</li>
-    <li>Mabar di HP pakai 2 joystick sekaligus: kiri untuk Pemain 1, kanan untuk Pemain 2.</li>
-  </ul>
-  <button class="btn" id="btn-help-back">KEMBALI</button>
-</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+let skins=[{n:'Merah',c:0xff2222},{n:'Biru',c:0x2222ff},{n:'Hijau',c:0x22cc22},{n:'Emas',c:0xffcc00},{n:'Ungu',c:0xaa22ff},{n:'Pink',c:0xff66aa},{n:'Putih',c:0xffffff},{n:'Hitam',c:0x222222}];
+let skinIdx=0, diff='normal', mode=1;
+let skinDiv=document.getElementById('skins');
+skins.forEach((s,i)=>{
+  let d=document.createElement('div'); d.className='skin'+(i==0?' sel':''); d.style.background='#'+s.c.toString(16).padStart(6,'0'); d.title=s.n;
+  d.onclick=()=>{skinIdx=i; document.querySelectorAll('.skin').forEach((e,j)=>e.classList.toggle('sel',j==i))};
+  skinDiv.appendChild(d);
+});
+function setDiff(d){diff=d; document.getElementById('diffTxt').innerText=d.toUpperCase();}
 
-<div id="screen-pause" class="screen hidden">
-  <h2>JEDA</h2>
-  <button class="btn big" id="btn-resume">LANJUT MAIN</button>
-  <button class="btn" id="btn-full2">LAYAR PENUH</button>
-  <button class="btn" id="btn-restart">ULANG DARI AWAL</button>
-  <button class="btn" id="btn-quit">MENU UTAMA</button>
-</div>
+// THREE SETUP
+let canvas=document.getElementById('game');
+let renderer=new THREE.WebGLRenderer({canvas});
+renderer.setSize(innerWidth,innerHeight);
+let scene=new THREE.Scene(); scene.background=new THREE.Color(0x050505); scene.fog=new THREE.Fog(0x050505,2,18);
+let camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,100);
+let light=new THREE.PointLight(0xffe0a0,1.2,18); scene.add(light);
+let amb=new THREE.AmbientLight(0x333344,0.8); scene.add(amb);
 
-<div id="screen-win" class="screen hidden">
-  <h2 class="green">KAMU BERHASIL ESKAPE!</h2>
-  <div id="win-stats"></div>
-  <button class="btn big" id="btn-win-again">MAIN LAGI</button>
-  <button class="btn" id="btn-win-menu">MENU UTAMA</button>
-</div>
+// LANTAI & DINDING RUMAH
+let floorMat=new THREE.MeshLambertMaterial({color:0x4a3520});
+let floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),floorMat); floor.rotation.x=-Math.PI/2; scene.add(floor);
+let wallMat=new THREE.MeshLambertMaterial({color:0x6b5a4a});
+function wall(x,z,w,h){let m=new THREE.Mesh(new THREE.BoxGeometry(w,3,h),wallMat); m.position.set(x,1.5,z); scene.add(m); return m;}
+wall(0,-10,30,0.5); wall(0,10,30,0.5); wall(-10,0,0.5,30); wall(10,0,0.5,30);
+wall(-3,-3,8,0.5); wall(4,3,8,0.5); wall(-4,4,0.5,8);
+// PINTU KELUAR
+let doorMat=new THREE.MeshLambertMaterial({color:0x8b0000});
+let door=new THREE.Mesh(new THREE.BoxGeometry(2,2.6,0.3),doorMat); door.position.set(0,-0, -9.7); scene.add(door);
+let doorTxt=document.createElement('div'); // label via canvas tidak perlu, pakai box kuning
+let doorFrame=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.8,0.2),new THREE.MeshLambertMaterial({color:0xffcc00})); doorFrame.position.set(0,1.4,-9.8); scene.add(doorFrame); doorFrame.position.z=-9.85; door.position.z=-9.7;
+// KUNCI
+let keys=[]; let keySpots=[[-7,-7],[7,-7],[-7,7],[7,7],[-2,0],[5,-5],[-5,5],[0,5]];
+let keyMat=new THREE.MeshLambertMaterial({color:0xffd700,emissive:0xaa8800});
+function spawnKeys(){
+  let spots=[...keySpots].sort(()=>Math.random()-0.5).slice(0,3);
+  spots.forEach(p=>{
+    let k=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.5,0.1),keyMat); k.position.set(p[0],0.8,p[1]); scene.add(k); keys.push(k);
+  });
+}
+// TODALANG
+let tod=new THREE.Group();
+let tBody=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.8,0.5),new THREE.MeshLambertMaterial({color:0xeeeeee}));
+tBody.position.y=1; tod.add(tBody);
+let tHead=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.6,0.5),new THREE.MeshLambertMaterial({color:0xdddddd})); tHead.position.y=2.2; tod.add(tHead);
+let eyeMat=new THREE.MeshBasicMaterial({color:0xff0000});
+let e1=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),eyeMat); e1.position.set(-0.15,2.25,0.3); tod.add(e1);
+let e2=e1.clone(); e2.position.x=0.15; tod.add(e2);
+tod.position.set(5,0,5); scene.add(tod);
 
-<div id="screen-over" class="screen hidden">
-  <h2 class="red">TODALANG MENANGKAPMU...</h2>
-  <div id="over-stats"></div>
-  <button class="btn big" id="btn-over-again">COBA LAGI</button>
-  <button class="btn" id="btn-over-menu">MENU UTAMA</button>
-</div>
+// PEMAIN
+let players=[];
+function makePlayer(x,z,color){
+  return {pos:new THREE.Vector3(x,1.6,z), yaw:0, pitch:0, keys:0, hp:2, speed:3, run:false, alive:true, color, lastCaught:0, hand:null}
+}
+let keysDown={};
+addEventListener('keydown',e=>{keysDown[e.code]=true; if(e.code=='KeyE') tryInteract(0); if(e.code=='Enter') tryInteract(1); if(e.code=='Escape') alert('Game dijeda - klik OK untuk lanjut');});
+addEventListener('keyup',e=>keysDown[e.code]=false);
 
-<div id="touch-ui" class="hidden">
-  <div class="joy" id="joy1"><div class="joy-knob" id="joy1-knob"></div></div>
-  <div class="joy joy2 hidden" id="joy2"><div class="joy-knob" id="joy2-knob"></div></div>
-  <button class="tbtn" id="tb-act">AMBIL</button>
-  <button class="tbtn tb-sprint" id="tb-sprint">LARI</button>
-  <button class="tbtn hidden" id="tb-act2">AMBIL</button>
-  <button class="tbtn tb-sprint hidd# tokdalang
+// MOUSE LOOK P1
+let locked=false;
+canvas.addEventListener('click',()=>{canvas.requestPointerLock&&canvas.requestPointerLock();});
+document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement==canvas);
+document.addEventListener('mousemove',e=>{if(!locked||!players[0])return; players[0].yaw-=e.movementX*0.003; players[0].pitch=Math.max(-1,Math.min(1,players[0].pitch-e.movementY*0.003));});
+
+// JOYSTICK
+let joy={x:0,y:0,active:false}, joy2={x:0,y:0,active:false};
+function bindJoy(el,knob,obj){
+  let startX=0,startY=0;
+  el.addEventListener('touchstart',e=>{let t=e.touches[0]; startX=t.clientX; startY=t.clientY; obj.active=true; e.preventDefault();},{passive:false});
+  el.addEventListener('touchmove',e=>{let t=e.touches[0]; let dx=(t.clientX-startX)/40, dy=(t.clientY-startY)/40; dx=Math.max(-1,Math.min(1,dx)); dy=Math.max(-1,Math.min(1,dy)); obj.x=dx; obj.y=dy; knob.style.transform=`translate(${dx*30}px,${dy*30}px)`; e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>{obj.x=0;obj.y=0;obj.active=false; knob.style.transform='translate(0,0)';});
+}
+// geser layar untuk kamera
+let lastTouch=null;
+canvas.addEventListener('touchstart',e=>{if(e.touches.length==1) lastTouch=e.touches[0];},{passive:true});
+canvas.addEventListener('touchmove',e=>{if(!lastTouch||!players[0])return; let t=e.touches[0]; let dx=t.clientX-lastTouch.clientX; let dy=t.clientY-lastTouch.clientY; players[0].yaw-=dx*0.005; players[0].pitch=Math.max(-1,Math.min(1,players[0].pitch-dy*0.005)); lastTouch=t;},{passive:true});
+
+let gameStarted=false, startTime=0, todSpeed=1.6, doorOpen=false, won=false;
+function showMsg(t){let m=document.getElementById('msg'); m.innerText=t; m.style.display='block'; setTimeout(()=>m.style.display='none',2000);}
+function startGame(m){
+  mode=m; document.getElementById('menu').classList.add('hidden');
+  document.getElementById('joy').style.display='block';
+  document.getElementById('btnAct').style.display='block';
+  document.getElementById('btnRun').style.display='block';
+  if(m==2){ document.getElementById('joy2').style.display='block'; document.getElementById('btnAct2').style.display='block'; document.getElementById('btnRun2').style.display='block'; }
+  bindJoy(document.getElementById('joy'),document.getElementById('knob'),joy);
+  bindJoy(document.getElementById('joy2'),document.getElementById('knob2'),joy2);
+  players=[makePlayer(-8,8,skins[skinIdx].c)];
+  if(m==2) players.push(makePlayer(8,8,skins[3].c));
+  spawnKeys();
+  if(diff=='mudah') todSpeed=1.2; if(diff=='normal') todSpeed=1.7; if(diff=='sulit') todSpeed=2.4;
+  gameStarted=true; startTime=Date.now();
+  showMsg('Cari 3 kunci! Todalang sudah bangun...');
+  document.getElementById('btnAct').onclick=()=>tryInteract(0);
+  document.getElementById('btnAct2').onclick=()=>tryInteract(1);
+  let runHold=(btn,idx)=>{btn.addEventListener('touchstart',()=>players[idx].run=true); btn.addEventListener('touchend',()=>players[idx].run=false);};
+  runHold(document.getElementById('btnRun'),0); if(m==2) runHold(document.getElementById('btnRun2'),1);
+  animate();
+}
+function tryInteract(idx){
+  if(!players[idx])return; let p=players[idx];
+  // kunci
+  for(let i=keys.length-1;i>=0;i--){
+    let k=keys[i]; if(p.pos.distanceTo(new THREE.Vector3(k.position.x,1.6,k.position.z))<1.4){
+      scene.remove(k); keys.splice(i,1); p.keys++; showMsg('Dapat Kunci! Total: '+p.keys+'/3'); document.getElementById('kCount').innerText=p.keys+'/3'; return;
+    }
+  }
+  // pintu
+  if(p.pos.distanceTo(new THREE.Vector3(0,1.6,-9))<2){
+    if(p.keys>=3){ doorOpen=true; door.visible=false; showMsg('PINTU TERBUKA! LARI KELUAR!'); todSpeed+=1.2; }
+    else showMsg('Butuh 3 kunci! Kamu punya '+p.keys);
+  }
+}
+function jumpscare(p){
+  let j=document.getElementById('jumpscare'); j.style.display='flex';
+  setTimeout(()=>j.style.display='none',1200);
+  p.hp--; document.getElementById('hp').innerText='❤️'.repeat(Math.max(0,p.hp));
+  p.pos.set(-8,1.6,8); p.lastCaught=Date.now();
+  if(p.hp<=0){ endGame(false); }
+}
+function endGame(win){
+  if(won) return; won=true; gameStarted=false;
+  let s=document.getElementById('endScreen'); s.classList.remove('hidden');
+  document.getElementById('endTitle').innerText=win?'KAMU BERHASIL KABUR! 🎉':'TODALANG MENANGKAPMU...';
+  document.getElementById('endText').innerText=win?'Kamu berhasil keluar dari rumah Todalang! Hebat!':'Nyawamu habis. Coba lagi, jangan sampai ketangkap!';
+  document.getElementById('joy').style.display='none'; document.getElementById('joy2').style.display='none';
+}
+let clock=new THREE.Clock();
+function animate(){
+  if(!gameStarted) return; requestAnimationFrame(animate);
+  let dt=Math.min(0.05, clock.getDelta());
+  let t=(Date.now()-startTime)/1000; let mm=String(Math.floor(t/60)).padStart(2,'0'); let ss=String(Math.floor(t%60)).padStart(2,'0'); document.getElementById('timer').innerText=mm+':'+ss;
+  // GERAK P1
+  let p=players[0];
+  let mx=0,mz=0;
+  if(keysDown['KeyW']) mz=-1; if(keysDown['KeyS']) mz=1; if(keysDown['KeyA']) mx=-1; if(keysDown['KeyD']) mx=1;
+  mx+=joy.x; mz+=joy.y;
+  p.run=keysDown['ShiftLeft']||p.run;
+  let sp=p.run?5:3;
+  let sin=Math.sin(p.yaw), cos=Math.cos(p.yaw);
+  p.pos.x+=(mx*cos - mz*sin)*sp*dt; p.pos.z+=(mx*sin + mz*cos)*sp*dt;
+  p.pos.x=Math.max(-9.5,Math.min(9.5,p.pos.x)); p.pos.z=Math.max(-9.5,Math.min(9.5,p.pos.z));
+  // GERAK P2
+  if(players[1]){
+    let p2=players[1]; let m2x=0,m2z=0;
+    if(keysDown['ArrowUp']) m2z=-1; if(keysDown['ArrowDown']) m2z=1; if(keysDown['ArrowLeft']) p2.yaw+=0.05; if(keysDown['ArrowRight']) p2.yaw-=0.05;
+    m2x+=joy2.x; m2z+=joy2.y;
+    if(keysDown['ShiftRight']) p2.run=true; else if(!joy2.active) p2.run=false;
+    let sp2=p2.run?5:3; let s2=Math.sin(p2.yaw), c2=Math.cos(p2.yaw);
+    p2.pos.x+=(m2x*c2 - m2z*s2)*sp2*dt; p2.pos.z+=(m2x*s2 + m2z*c2)*sp2*dt;
+    p2.pos.x=Math.max(-9.5,Math.min(9.5,p2.pos.x)); p2.pos.z=Math.max(-9.5,Math.min(9.5,p2.pos.z));
+  }
+  // KAMERA P1 (atau split kalau mabar - pakai kamera P1 utama biar simpel)
+  camera.position.copy(p.pos); camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
+  light.position.set(p.pos.x,p.pos.y+1,p.pos.z);
+  // TODALANG AI - kejar pemain terdekat
+  let target=players[0]; if(players[1] && players[1].pos.distanceTo(tod.position)<target.pos.distanceTo(tod.position)) target=players[1];
+  let dir=new THREE.Vector3(target.pos.x-tod.position.x,0,target.pos.z-tod.position.z); let dist=dir.length(); dir.normalize();
+  // kalau pemain lari, todalang lebih cepat dengar
+  let hear = target.run ? 12 : 6;
+  if(dist<hear || dist<2.5){ tod.position.addScaledVector(dir,todSpeed*dt); tod.lookAt(target.pos.x,0,target.pos.z); }
+  else { // patroli acak
+    tod.position.x+=Math.sin(Date.now()*0.0003)*0.01; tod.position.z+=Math.cos(Date.now()*0.0003)*0.01;
+  }
+  // kunci berputar
+  keys.forEach(k=>k.rotation.y+=dt*2);
+  // prompt
+  let nearKey=keys.some(k=>p.pos.distanceTo(new THREE.Vector3(k.position.x,1.6,k.position.z))<1.4);
+  let nearDoor=p.pos.distanceTo(new THREE.Vector3(0,1.6,-9))<2;
+  document.getElementById('prompt').style.display=(nearKey||nearDoor)?'block':'none';
+  document.getElementById('btnAct').style.background=(nearKey||nearDoor)?'#ffd24a':'rgba(0,0,0,.6)';
+  // tangkap?
+  if(dist<1.1 && Date.now()-target.lastCaught>2000){ jumpscare(target); }
+  // menang? keluar lewat pintu
+  if(doorOpen && p.pos.z<-9){ endGame(true); return; }
+  if(mode==1){ renderer.setViewport(0,0,innerWidth,innerHeight); renderer.setScissorTest(false); renderer.render(scene,camera); }
+  else {
+    // split screen
+    renderer.setScissorTest(true);
+    renderer.setViewport(0,0,innerWidth/2,innerHeight); renderer.setScissor(0,0,innerWidth/2,innerHeight);
+    camera.position.copy(players[0].pos); camera.rotation.set(players[0].pitch,players[0].yaw,0,'YXZ'); renderer.render(scene,camera);
+    renderer.setViewport(innerWidth/2,0,innerWidth/2,innerHeight); renderer.setScissor(innerWidth/2,0,innerWidth/2,innerHeight);
+    camera.position.copy(players[1].pos); camera.rotation.set(players[1].pitch,players[1].yaw,0,'YXZ'); renderer.render(scene,camera);
+  }
+}
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();});
+renderer.render(scene,camera);
+</script>
+</body>
+</html>
